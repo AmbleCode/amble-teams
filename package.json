@@ -1,0 +1,20 @@
+{
+  "name": "@amble/teams",
+  "version": "0.1.0-preview.6",
+  "private": true,
+  "description": "Account-to-account tasks, workspace labels and agent teams for Amble.",
+  "license": "Apache-2.0",
+  "files": [
+    "paseo-plugin.json",
+    "index.client.tsx",
+    "index.server.ts",
+    "client",
+    "server",
+    "shared",
+    "README.md",
+    "LICENSE",
+    "VALIDATION.md",
+    "assets"
+  ],
+  "type": "module"
+}

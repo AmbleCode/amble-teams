@@ -1,0 +1,29 @@
+{
+  "id": "amble-teams",
+  "name": "Amble Teams",
+  "description": "Send tasks to people and coordinate agents in Amble.",
+  "requirements": {
+    "paseo": ">=0.11.0-beta.3 <1.0.0",
+    "lyre": ">=0.1.6 <1.0.0 || 0.1.8-test || 0.2.0-test",
+    "capabilities": ["teams-storage-v1", "teams-people-v1"]
+  },
+  "icon": "assets/icon.png",
+  "demo": {
+    "title": "Coordinate linked conversations",
+    "summary": "The real Teams panel showing a sample team hierarchy. This capture uses browser fixture data.",
+    "recordedVersion": "0.1.0-preview.6",
+    "steps": [
+      "Open Teams in a workspace and link existing conversations.",
+      "Create an assignment with an owner and acceptance criteria.",
+      "Choose Start task when ready, then review the result."
+    ],
+    "images": [
+      {
+        "src": "assets/demo/panel.png",
+        "alt": "Teams hierarchy with a coordinator and an interface specialist",
+        "caption": "Real Teams map with synthetic members. Conversation status is unavailable in this fixture."
+      }
+    ],
+    "agentUses": []
+  }
+}
