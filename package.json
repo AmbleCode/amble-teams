@@ -16,5 +16,8 @@
     "VALIDATION.md",
     "assets"
   ],
-  "type": "module"
+  "type": "module",
+  "scripts": {
+    "test": "vitest run"
+  }
 }
