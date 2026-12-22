@@ -9,8 +9,6 @@ function fail(code: string, message: string): never {
 }
 const active = (task: Task) => task.status === "working" || task.status === "unknown";
 const marker = (task: Task) => `[Amble Teams ${task.id} attempt ${task.attempt}]`;
-// Assignments sent before the rename start with the old product name; keep matching their turns.
-const legacyMarker = (task: Task) => `[Amble Teams ${task.id} attempt ${task.attempt}]`;
 const messageId = (task: Task) => `amble-teams-${task.id}-${task.attempt}`;
 
 /**
@@ -325,7 +323,7 @@ export function createTeamService(store: BoardStore, newId: () => string = rando
             value.agentId === event.agent.id &&
             prompt?.type === "user_message" &&
             prompt.clientMessageId === messageId(value) &&
-            (prompt.text.startsWith(marker(value)) || prompt.text.startsWith(legacyMarker(value))),
+            prompt.text.startsWith(marker(value)),
         );
         if (!task) return; // Never attribute unrelated manual turns to a team assignment.
         task.delivery = "observed";
