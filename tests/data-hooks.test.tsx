@@ -6,7 +6,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 import type { Board } from "../shared/actions";
 
 const rpc = { read: vi.fn(), change: vi.fn() };
-vi.mock("@lyre/plugin/client", () => ({
+vi.mock("@amble/plugin/client", () => ({
   usePaseo: vi.fn(),
   useRpc: (definition: { name: string }) =>
     definition.name === "teams.read" ? rpc.read : rpc.change,

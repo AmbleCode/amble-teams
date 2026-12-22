@@ -1,6 +1,6 @@
-import type { PluginTheme } from "@lyre/plugin";
-import type { PluginSurfaceProps } from "@lyre/plugin/client";
-import { ScrollView, useToast } from "@lyre/plugin/client/react-native";
+import type { PluginTheme } from "@amble/plugin";
+import type { PluginSurfaceProps } from "@amble/plugin/client";
+import { ScrollView, useToast } from "@amble/plugin/client/react-native";
 import { useCallback, useMemo, useState } from "react";
 import { Text, View, type LayoutChangeEvent } from "react-native";
 import type { Board, Command } from "../shared/actions";

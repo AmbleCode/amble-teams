@@ -4,7 +4,7 @@ import {
   type PeopleBoard,
   type PeopleWorkspace,
   type PluginPeopleAccount,
-} from "@lyre/plugin/client";
+} from "@amble/plugin/client";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { Text, View } from "react-native";
 import { Button, Choices, ErrorLine, Field, Input, L, Sheet, useStyles } from "../ui";

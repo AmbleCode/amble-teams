@@ -5,7 +5,7 @@
   "description": "Account-to-account tasks, workspace labels and agent teams for Amble.",
   "license": "Apache-2.0",
   "files": [
-    "paseo-plugin.json",
+    "amble-plugin.json",
     "index.client.tsx",
     "index.server.ts",
     "client",

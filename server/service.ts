@@ -1,5 +1,5 @@
 import { randomUUID } from "node:crypto";
-import type { PluginHandlerContext, PluginLifecycleEvents } from "@lyre/plugin/server";
+import type { PluginHandlerContext, PluginLifecycleEvents } from "@amble/plugin/server";
 import type { Board, Command, Task } from "../shared/actions";
 import type { BoardStore } from "./store";
 type PaseoApi = PluginHandlerContext["paseo"];

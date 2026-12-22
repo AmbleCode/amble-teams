@@ -5,7 +5,7 @@ import type {
   PeopleCommand,
   PeopleTask,
   PluginPeopleAccount,
-} from "@lyre/plugin/client";
+} from "@amble/plugin/client";
 import { Badge, Button, Card, Confirm, ErrorLine, Field, Input, L, Row, useStyles } from "../ui";
 import { usePeopleDraft } from "./drafts";
 import { memberName, taskStatus } from "./model";

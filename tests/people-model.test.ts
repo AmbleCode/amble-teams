@@ -1,7 +1,7 @@
 import { expect, it, vi } from "vitest";
 import { memberName, peopleError, taskStatus } from "../client/people/model";
 
-vi.mock("@lyre/plugin/client", () => ({}));
+vi.mock("@amble/plugin/client", () => ({}));
 
 it("maps every account error code to a message that carries its code", () => {
   for (const code of [

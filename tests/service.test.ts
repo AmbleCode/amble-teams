@@ -1,7 +1,8 @@
 import { mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import type { PaseoApi } from "@getpaseo/client";
+import type { PluginHandlerContext } from "@amble/plugin/server";
+type PaseoApi = PluginHandlerContext["paseo"];
 import { afterEach, expect, it, vi } from "vitest";
 import { boardSchema, type Board, type Command } from "../shared/actions";
 import { createTeamService } from "../server/service";

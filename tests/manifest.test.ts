@@ -14,7 +14,7 @@ vi.mock("../client/index", () => ({
 
 const root = path.resolve(import.meta.dirname, "..");
 const read = (name: string) => JSON.parse(readFileSync(path.join(root, name), "utf8"));
-const manifest = read("paseo-plugin.json");
+const manifest = read("amble-plugin.json");
 const pkg = read("package.json");
 
 it("manifest names the add-on, its version range and capabilities", () => {
@@ -44,7 +44,7 @@ it("package.json ships the entry points the host loads and the licence", () => {
   for (const entry of [
     "index.client.tsx",
     "index.server.ts",
-    "paseo-plugin.json",
+    "amble-plugin.json",
     "LICENSE",
     "assets",
   ]) {

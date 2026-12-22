@@ -1,7 +1,7 @@
 import { expect, test, vi } from "vitest";
 import { listWorkspaceAgents, listWorkspaceChoices } from "../client/data";
 
-vi.mock("@lyre/plugin/client", () => ({ usePaseo: vi.fn(), useRpc: vi.fn() }));
+vi.mock("@amble/plugin/client", () => ({ usePaseo: vi.fn(), useRpc: vi.fn() }));
 
 test("Teams consumes later authorized pages before filtering workspace agents", async () => {
   const list = vi.fn(async ({ page }) => ({
