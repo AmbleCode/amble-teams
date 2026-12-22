@@ -4,6 +4,23 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { expect, it, vi } from "vitest";
 
+const VERSION = /^(\d+)\.(\d+)\.(\d+)(?:-([a-z]+)\.(\d+))?$/;
+// Orders two versions of the form 1.2.3 or 1.2.3-preview.4; a release sorts after its previews.
+function compareVersions(a: string, b: string): number {
+  const [x, y] = [a, b].map((value) => {
+    const match = VERSION.exec(value);
+    if (!match) throw new Error(`Not a valid version: ${value}`);
+    return match;
+  });
+  for (let i = 1; i <= 3; i += 1) {
+    if (Number(x![i]) !== Number(y![i])) return Number(x![i]) - Number(y![i]);
+  }
+  if (!x![4] && !y![4]) return 0;
+  if (!x![4]) return 1;
+  if (!y![4]) return -1;
+  return x![4] === y![4] ? Number(x![5]) - Number(y![5]) : x![4] < y![4] ? -1 : 1;
+}
+
 vi.mock("../client/index", () => ({
   TeamsPanel: () => null,
   TeamsScreen: () => null,
@@ -34,8 +51,10 @@ it("every file the manifest references exists in the repository", () => {
   }
 });
 
-it("the demo records the version the package ships", () => {
-  expect(manifest.demo.recordedVersion).toBe(pkg.version);
+it("the demo was recorded at a valid version no newer than the package", () => {
+  // A release raises the package version without re-recording the screenshots.
+  expect(manifest.demo.recordedVersion).toMatch(VERSION);
+  expect(compareVersions(manifest.demo.recordedVersion, pkg.version)).toBeLessThanOrEqual(0);
 });
 
 it("package.json ships the entry points the host loads and the licence", () => {
