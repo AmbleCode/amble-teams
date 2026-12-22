@@ -1,4 +1,4 @@
-import type { PeopleBoard, PeopleTask } from "@lyre/plugin/client";
+import type { PeopleBoard, PeopleTask } from "@amble/plugin/client";
 
 export const taskStatus: Record<PeopleTask["status"], string> = {
   open: "To do",

@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
-import { usePaseo, type PluginScreenProps } from "@lyre/plugin/client";
-import { ScrollView } from "@lyre/plugin/client/react-native";
+import { usePaseo, type PluginScreenProps } from "@amble/plugin/client";
+import { ScrollView } from "@amble/plugin/client/react-native";
 import { useCallback } from "react";
 import { Text, View } from "react-native";
 import { draftKey, useDraft } from "./drafts";

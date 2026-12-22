@@ -1,4 +1,4 @@
-import type { PluginServerContext } from "@lyre/plugin/server";
+import type { PluginServerContext } from "@amble/plugin/server";
 import { changeTeams, readTeams } from "./shared/actions";
 import { createBoardStore } from "./server/store";
 import { createTeamService } from "./server/service";

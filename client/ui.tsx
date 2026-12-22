@@ -1,5 +1,5 @@
-import type { PluginTheme } from "@lyre/plugin";
-import { Icon, Modal, TextInput } from "@lyre/plugin/client/react-native";
+import type { PluginTheme } from "@amble/plugin";
+import { Icon, Modal, TextInput } from "@amble/plugin/client/react-native";
 import { createContext, useCallback, useContext, useMemo, type ReactNode } from "react";
 import {
   Pressable,

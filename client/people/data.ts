@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { PeopleCommand, PeopleResponse, PluginPeopleAccount } from "@lyre/plugin/client";
+import type { PeopleCommand, PeopleResponse, PluginPeopleAccount } from "@amble/plugin/client";
 import { peopleError } from "./model";
 
 /** Local to the verified account surface; private boards never enter a shared query cache. */

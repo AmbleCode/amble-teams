@@ -1,4 +1,4 @@
-import { useWorkspace, type PluginWorkspacePanelProps } from "@lyre/plugin/client";
+import { useWorkspace, type PluginWorkspacePanelProps } from "@amble/plugin/client";
 import { TeamsHome } from "./home";
 
 /** Primary entry: the Teams panel beside the workspace's conversations and preview. */

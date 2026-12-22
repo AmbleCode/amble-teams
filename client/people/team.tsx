@@ -5,7 +5,7 @@ import type {
   PeopleCommand,
   PeopleResponse,
   PluginPeopleAccount,
-} from "@lyre/plugin/client";
+} from "@amble/plugin/client";
 import {
   Button,
   Card,

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Text, View } from "react-native";
-import { ScrollView } from "@lyre/plugin/client/react-native";
+import { ScrollView } from "@amble/plugin/client/react-native";
 import {
   usePeopleAccount,
   type PeopleBoard,
@@ -8,7 +8,7 @@ import {
   type PeopleWorkspace,
   type PluginPeopleAccount,
   type PluginScreenProps,
-} from "@lyre/plugin/client";
+} from "@amble/plugin/client";
 import {
   Badge,
   Button,
