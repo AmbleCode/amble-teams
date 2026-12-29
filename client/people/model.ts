@@ -1,4 +1,4 @@
-import type { PeopleBoard, PeopleTask } from "@amble/plugin/client";
+import type { PeopleBoard, PeopleTask, PluginPeopleAccount } from "@amble/plugin/client";
 
 export const taskStatus: Record<PeopleTask["status"], string> = {
   open: "To do",
@@ -28,3 +28,9 @@ export function peopleError(error: unknown): string {
   };
   return `${messages[code] ?? messages.TEAMS_PEOPLE_UNAVAILABLE} (${code in messages ? code : "TEAMS_PEOPLE_UNAVAILABLE"})`;
 }
+
+/** True when the account's own Team keeps the member list, so this add-on must not keep another. */
+export const teamKeepsPeople = (account: PluginPeopleAccount) =>
+  // Newer apps set this; older ones leave it out and behave as before.
+  (account as { membership?: string }).membership === "team";
+export const PEOPLE_PLACE = "Add and remove people in Settings > Account > Team.";

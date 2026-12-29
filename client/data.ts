@@ -128,7 +128,7 @@ export async function listWorkspaceChoices(paseo: ReturnType<typeof usePaseo>) {
     .map((workspace) => ({
       id: workspace.id,
       name: workspace.name,
-      project: workspace.projectDisplayName,
+      project: workspace.projectDisplayName ?? "",
     }));
 }
 

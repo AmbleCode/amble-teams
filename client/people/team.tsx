@@ -20,7 +20,7 @@ import {
   useStyles,
 } from "../ui";
 import { usePeopleDraft } from "./drafts";
-import { peopleError } from "./model";
+import { PEOPLE_PLACE, peopleError, teamKeepsPeople } from "./model";
 
 export type PeopleRun = (
   command: PeopleCommand,
@@ -184,7 +184,9 @@ export function TeamMembers({
   onLeft(): void;
 }) {
   const s = useStyles();
-  const owner = account.userId === board.ownerId;
+  // With an account Team, people are invited and removed there, never here.
+  const shared = teamKeepsPeople(account);
+  const owner = !shared && account.userId === board.ownerId;
   const [invite, setInvite] = useState<PeopleResponse["invite"]>(null);
   const [inviteId, setInviteId] = useState<string | null>(null);
   const [inviteError, setInviteError] = useState<string | null>(null);
@@ -255,7 +257,9 @@ export function TeamMembers({
         ) : null}
       </View>
       <Text style={s.small}>
-        Share tasks with these accounts. The team owner manages invitations and membership.
+        {shared
+          ? `Share tasks with these accounts. ${PEOPLE_PLACE}`
+          : "Share tasks with these accounts. The team owner manages invitations and membership."}
       </Text>
       {inviteError ? <ErrorLine>{inviteError}</ErrorLine> : null}
       {invite ? (
@@ -295,13 +299,15 @@ export function TeamMembers({
           style={L.start}
           onPress={revokeInvites}
         />
-      ) : (
+      ) : shared ? null : (
         <Button label="Leave team" disabled={busy} style={L.start} onPress={leaveTeam} />
       )}
-      <Text style={s.small}>
-        Leaving or removal ends access to this team. Recorded tasks remain for its other members.
-        Deleting the owner&apos;s account deletes the team and its tasks.
-      </Text>
+      {shared ? null : (
+        <Text style={s.small}>
+          Leaving or removal ends access to this team. Recorded tasks remain for its other members.
+          Deleting the owner&apos;s account deletes the team and its tasks.
+        </Text>
+      )}
       <Confirm
         open={confirm !== null}
         title={confirmTitles[confirm?.kind ?? "revokeInvites"]}

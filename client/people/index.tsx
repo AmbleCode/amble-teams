@@ -27,7 +27,7 @@ import { retainPeopleAccount, usePeopleDraft } from "./drafts";
 import { TeamDialog, TeamMembers, type PeopleRun } from "./team";
 import { ComposeTask } from "./compose";
 import { PersonTask } from "./task";
-import { memberName, taskStatus } from "./model";
+import { memberName, PEOPLE_PLACE, taskStatus, teamKeepsPeople } from "./model";
 
 export { clearPeopleDrafts } from "./drafts";
 const tabs = [
@@ -138,6 +138,7 @@ function PeopleBoardView({
 }) {
   const s = useStyles();
   const state = usePeopleBoard(account, teamId);
+  const shared = teamKeepsPeople(account);
   const board = state.data?.board;
   const teams = state.data?.teams ?? emptyTeams;
   const [tab, setTab] = usePeopleDraft<PeopleTab>(account.scope!, `tab:${teamId}`, "incoming");
@@ -205,7 +206,9 @@ function PeopleBoardView({
         />
       ) : null}
       <View style={L.wrap}>
-        <Button label="Create or join team" onPress={openTeamDialog} disabled={state.busy} />
+        {shared ? null : (
+          <Button label="Create or join team" onPress={openTeamDialog} disabled={state.busy} />
+        )}
         {teamId ? <Button label="All teams" onPress={allTeams} disabled={state.busy} /> : null}
       </View>
       {!board && !state.loading ? (
@@ -214,8 +217,9 @@ function PeopleBoardView({
           title={teams.length ? "Choose a team" : "Work together, across accounts"}
         >
           <Text style={s.small}>
-            Create a team or enter an invitation code. Members can send tasks, share progress and
-            review results together.
+            {shared
+              ? `Members of your team can send tasks, share progress and review results together. ${PEOPLE_PLACE}`
+              : "Create a team or enter an invitation code. Members can send tasks, share progress and review results together."}
           </Text>
         </Notice>
       ) : null}
@@ -246,16 +250,18 @@ function PeopleBoardView({
           />
         </>
       ) : null}
-      <TeamDialog
-        account={account}
-        open={teamDialog}
-        onClose={closeTeamDialog}
-        run={state.run}
-        busy={state.busy}
-        onJoined={selectTeam}
-        failure={state.error}
-        teams={teams}
-      />
+      {shared ? null : (
+        <TeamDialog
+          account={account}
+          open={teamDialog}
+          onClose={closeTeamDialog}
+          run={state.run}
+          busy={state.busy}
+          onJoined={selectTeam}
+          failure={state.error}
+          teams={teams}
+        />
+      )}
     </ScrollView>
   );
 }
