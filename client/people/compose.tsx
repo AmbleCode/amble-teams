@@ -86,7 +86,7 @@ export function ComposeTask({
       choices.map((workspace) => ({
         value: workspace.id,
         label: workspace.name,
-        hint: workspace.projectDisplayName,
+        hint: workspace.projectDisplayName ?? undefined,
       })),
     [choices],
   );

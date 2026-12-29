@@ -1,8 +1,8 @@
 # Contributing to Amble Teams
 
-Thank you for helping. Amble Teams is maintained by the Amble team. Its source of truth is the
-Amble repository (`AmbleCode/Amble`); this repository is published from it with each release,
-so changes accepted here are carried into the Amble repository and released from there.
+Thank you for helping. Amble Teams is maintained by the Amble team. This repository is its source:
+changes are made, reviewed and released here. Amble pins the published package and does not write
+into this repository.
 
 ## Before you start
 
