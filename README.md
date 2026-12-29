@@ -74,6 +74,9 @@ or enter a one-use invitation from its owner; members share that team's records.
   or removes members. A non-owner can leave. Removal ends future team access;
   recorded tasks remain for other members. Deleting the owner's account deletes
   that team and its tasks under the migration's existing deletion references.
+- **With an account Team:** in an Amble app and account service that have Team (0.2.10 onwards,
+  once it is turned on), People tasks uses that member list. Add and remove people in Settings >
+  Account > Team; this panel then offers no codes, removal or leaving.
 - **Recovery:** uncertain sends retain their retry identity and typed input.
   Refresh before retrying; already-recorded sends do not create duplicate tasks.
   A new account/session gets a separate private view. No mutation is replayed
