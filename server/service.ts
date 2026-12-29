@@ -39,7 +39,8 @@ export function createTeamService(store: BoardStore, newId: () => string = rando
   };
   const selected = async (workspaceId: string, paseo: PaseoApi) => {
     const workspace = await paseo.workspaces.ref(workspaceId).refresh();
-    if (!workspace || workspace.archivingAt) fail("SCOPE_DENIED", "Select an active workspace.");
+    if (!workspace || workspace.archivingAt || !workspace.projectId)
+      fail("SCOPE_DENIED", "Select an active workspace.");
     if (!touched.has(workspaceId) && touched.size >= 100)
       fail("LIMIT", "This session has opened 100 teams. Restart the extension to open another.");
     touched.set(workspaceId, workspace.projectId);
